@@ -1,7 +1,7 @@
 {
   "slug": "cookie-consent-manager",
   "name": "cookie-consent-manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Cookie Consent Manager",
   "description": "Accessible Cookie Preferences consent manager modal built purely with native Boodoo components and semantic tokens",
   "category": "privacy",
