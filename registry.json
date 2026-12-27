@@ -1,0 +1,61 @@
+{
+  "slug": "cookie-consent-manager",
+  "name": "cookie-consent-manager",
+  "version": "1.0.0",
+  "title": "Cookie Consent Manager",
+  "description": "Accessible Cookie Preferences consent manager modal built purely with native Boodoo components and semantic tokens",
+  "category": "privacy",
+  "keywords": [
+    "cookie",
+    "consent",
+    "privacy",
+    "modal",
+    "preferences",
+    "gdpr"
+  ],
+  "layer": "organism",
+  "repoUrl": "https://github.com/prashmaybe/cookie-consent-manager",
+  "repository": "https://github.com/prashmaybe/cookie-consent-manager",
+  "minBoodooVersion": "1.4.5",
+  "maxBoodooVersion": "1.4.7",
+  "platforms": [
+    "html",
+    "js",
+    "react",
+    "react-native"
+  ],
+  "stacks": [
+    "html",
+    "js",
+    "react",
+    "react-native"
+  ],
+  "dependencies": {},
+  "files": [
+    "html/cookie-consent-manager.html",
+    "js/cookie-consent-manager.js",
+    "react/CookieConsentManager.tsx",
+    "react-native/CookieConsentManager.tsx"
+  ],
+  "variants": {
+    "default": {
+      "description": "Full Boodoo modal with native form-switch toggles, collapse details, and Save/Reject/Accept actions",
+      "files": [
+        "html/cookie-consent-manager.html",
+        "js/cookie-consent-manager.js"
+      ]
+    },
+    "react": {
+      "description": "React TypeScript component using native Boodoo CSS classes",
+      "files": [
+        "react/CookieConsentManager.tsx"
+      ]
+    },
+    "react-native": {
+      "description": "React Native component using core primitives and StyleSheet",
+      "files": [
+        "react-native/CookieConsentManager.tsx"
+      ]
+    }
+  }
+}
