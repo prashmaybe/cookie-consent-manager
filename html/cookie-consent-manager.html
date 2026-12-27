@@ -1,322 +1,244 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cookie Consent Manager — Boodoo Registry Component</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.7/dist/css/boodoo.min.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/haticons@1.0.4/dist/css/haticons.min.css"
-    />
-  </head>
-  <body>
-    <main class="container py-2">
-      <section>
-        <h1 class="fs-2xl fw-bold mb-0.5">Cookie Consent Manager Demo</h1>
-        <p class="text-muted fs-sm mb-1">
-          Click the button below to open your cookie preferences modal.
-        </p>
-        <button
-          id="ccm-open-trigger"
-          type="button"
-          class="btn btn-primary"
-          data-boodoo-toggle="modal"
-          data-boodoo-target="#cookie-consent-modal"
-        >
-          <span>Manage Cookie Preferences</span>
-        </button>
-      </section>
-    </main>
 
-    <div
-      id="cookie-consent-modal"
-      class="modal fade"
-      tabindex="-1"
-      data-boodoo="cookie-consent-manager"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="ccm-title"
-      aria-describedby="ccm-description"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header border-bottom">
-            <h2 id="ccm-title" class="modal-title fs-xl fw-bold mb-0">Your Cookie Preferences</h2>
-            <button
-              type="button"
-              class="btn-close"
-              data-boodoo-dismiss="modal"
-              data-ccm-action="close"
-              aria-label="Close cookie preferences"
-            ></button>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Consent Manager — Boodoo Registry Component</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.7/dist/css/boodoo.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css" />
+</head>
 
-          <div class="modal-body">
-            <p id="ccm-description" class="text-muted fs-sm mb-1">
-              <span>
-                We use cookies to improve your experience on this website. You may choose which
-                types of cookies to allow and change your preferences at any time. Disabling
-                cookies may impact your experience on this website. You can learn more by viewing
-                our
-              </span>
-              <a href="#cookie-policy" class="text-primary text-decoration-underline"
-                >Cookie Policy</a
-              >
-            </p>
+<body>
+  <main class="container py-2">
+    <section>
+      <h1 class="fs-2xl fw-bold mb-0.5">Cookie Consent Manager Demo</h1>
+      <p class="text-muted fs-sm mb-1">
+        Click the button below to open your cookie preferences modal.
+      </p>
+      <button id="ccm-open-trigger" type="button" class="btn btn-primary" data-boodoo-toggle="modal"
+        data-boodoo-target="#cookie-consent-modal">
+        <span>Manage Cookie Preferences</span>
+      </button>
+    </section>
+  </main>
 
-            <form id="ccm-form" class="list-group list-group-flush border-top" novalidate>
-              <!-- Essential Cookies -->
-              <div class="list-group-item px-0 py-0.5">
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div class="flex-grow-1">
-                    <div class="d-flex flex-wrap align-items-baseline gap-0.5">
-                      <label for="ccm-essential" class="fw-semibold fs-sm text-muted mb-0">
-                        Essential Cookies
-                      </label>
-                      <span class="text-muted fs-xs">(1)</span>
-                      <button
-                        type="button"
-                        class="btn btn-link p-0 fs-xs text-decoration-underline"
-                        data-boodoo-toggle="collapse"
-                        data-boodoo-target="#ccm-details-essential"
-                        data-ccm-toggle="ccm-details-essential"
-                        aria-expanded="false"
-                        aria-controls="ccm-details-essential"
-                      >
-                        <span>Show</span>
-                      </button>
-                    </div>
-                    <p class="text-muted fs-xs mb-0">
-                      Cookies required to enable basic website functionality.
-                    </p>
-                    <div id="ccm-details-essential" class="collapse mt-0.5">
-                      <div class="bg-light rounded p-0.5 border">
-                        <p class="fs-xs text-muted mb-0">
-                          <span>session_id — Maintains your active session.</span>
-                        </p>
-                      </div>
-                    </div>
+  <div id="cookie-consent-modal" class="modal fade" tabindex="-1" data-boodoo="cookie-consent-manager" role="dialog"
+    aria-modal="true" aria-labelledby="ccm-title" aria-describedby="ccm-description">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h2 id="ccm-title" class="modal-title fs-xl fw-bold mb-0">Your Cookie Preferences</h2>
+          <button type="button" class="btn btn-sm text-body p-0.5" data-boodoo-dismiss="modal" data-ccm-action="close"
+            aria-label="Close cookie preferences">
+            <i class="hi-x fs-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p id="ccm-description" class="text-muted fs-sm mb-1">
+            <span>
+              We use cookies to improve your experience on this website. You may choose which
+              types of cookies to allow and change your preferences at any time. Disabling
+              cookies may impact your experience on this website. You can learn more by viewing
+              our
+            </span>
+            <a href="#cookie-policy" class="text-primary text-decoration-underline">Cookie Policy</a>
+          </p>
+
+          <form id="ccm-form" class="list-group list-group-flush border-top" novalidate>
+            <!-- Essential Cookies -->
+            <div class="list-group-item px-0 py-0.5">
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-baseline gap-0.5">
+                    <label for="ccm-essential" class="fw-semibold fs-sm text-muted mb-0">
+                      Essential Cookies
+                    </label>
+                    <span class="text-muted fs-xs">(1)</span>
+                    <button type="button" class="btn btn-link p-0 fs-xs text-decoration-underline"
+                      data-boodoo-toggle="collapse" data-boodoo-target="#ccm-details-essential"
+                      data-ccm-toggle="ccm-details-essential" aria-expanded="false"
+                      aria-controls="ccm-details-essential">
+                      <span>Show</span>
+                    </button>
                   </div>
-                  <div class="form-check form-switch mb-0">
-                    <input
-                      id="ccm-essential"
-                      name="essential"
-                      type="checkbox"
-                      class="form-check-input"
-                      checked
-                      disabled
-                      aria-label="Essential Cookies (always active)"
-                    />
+                  <p class="text-muted fs-xs mb-0">
+                    Cookies required to enable basic website functionality.
+                  </p>
+                  <div id="ccm-details-essential" class="collapse mt-0.5">
+                    <div class="bg-light rounded p-0.5 border">
+                      <p class="fs-xs text-muted mb-0">
+                        <span>session_id — Maintains your active session.</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Functional Cookies -->
-              <div class="list-group-item px-0 py-0.5">
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div class="flex-grow-1">
-                    <div class="d-flex flex-wrap align-items-baseline gap-0.5">
-                      <label for="ccm-functional" class="fw-semibold fs-sm mb-0">
-                        Functional Cookies
-                      </label>
-                      <span class="text-muted fs-xs">(6)</span>
-                      <button
-                        type="button"
-                        class="btn btn-link p-0 fs-xs text-decoration-underline"
-                        data-boodoo-toggle="collapse"
-                        data-boodoo-target="#ccm-details-functional"
-                        data-ccm-toggle="ccm-details-functional"
-                        aria-expanded="false"
-                        aria-controls="ccm-details-functional"
-                      >
-                        <span>Show</span>
-                      </button>
-                    </div>
-                    <p class="text-muted fs-xs mb-0">
-                      Cookies that are used to enhance the functionality of the website.
-                    </p>
-                    <div id="ccm-details-functional" class="collapse mt-0.5">
-                      <div class="bg-light rounded p-0.5 border">
-                        <p class="fs-xs text-muted mb-0">
-                          <span>theme_pref — Remembers light/dark mode preference.</span>
-                        </p>
-                        <p class="fs-xs text-muted mb-0">
-                          <span>locale — Saves your selected language.</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="form-check form-switch mb-0">
-                    <input
-                      id="ccm-functional"
-                      name="functional"
-                      type="checkbox"
-                      class="form-check-input"
-                      checked
-                      aria-label="Toggle Functional Cookies"
-                    />
-                  </div>
+                <div class="form-check form-switch mb-0">
+                  <input id="ccm-essential" name="essential" type="checkbox" class="form-check-input" checked disabled
+                    aria-label="Essential Cookies (always active)" />
                 </div>
               </div>
+            </div>
 
-              <!-- Advertising Cookies -->
-              <div class="list-group-item px-0 py-0.5">
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div class="flex-grow-1">
-                    <div class="d-flex flex-wrap align-items-baseline gap-0.5">
-                      <label for="ccm-advertising" class="fw-semibold fs-sm mb-0">
-                        Advertising Cookies
-                      </label>
-                      <span class="text-muted fs-xs">(5)</span>
-                      <button
-                        type="button"
-                        class="btn btn-link p-0 fs-xs text-decoration-underline"
-                        data-boodoo-toggle="collapse"
-                        data-boodoo-target="#ccm-details-advertising"
-                        data-ccm-toggle="ccm-details-advertising"
-                        aria-expanded="false"
-                        aria-controls="ccm-details-advertising"
-                      >
-                        <span>Show</span>
-                      </button>
-                    </div>
-                    <p class="text-muted fs-xs mb-0">
-                      Cookies used to deliver advertising that is more relevant to your interests.
-                    </p>
-                    <div id="ccm-details-advertising" class="collapse mt-0.5">
-                      <div class="bg-light rounded p-0.5 border">
-                        <p class="fs-xs text-muted mb-0">
-                          <span>ad_personalization — Tailors promotional content.</span>
-                        </p>
-                      </div>
-                    </div>
+            <!-- Functional Cookies -->
+            <div class="list-group-item px-0 py-0.5">
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-baseline gap-0.5">
+                    <label for="ccm-functional" class="fw-semibold fs-sm mb-0">
+                      Functional Cookies
+                    </label>
+                    <span class="text-muted fs-xs">(6)</span>
+                    <button type="button" class="btn btn-link p-0 fs-xs text-decoration-underline"
+                      data-boodoo-toggle="collapse" data-boodoo-target="#ccm-details-functional"
+                      data-ccm-toggle="ccm-details-functional" aria-expanded="false"
+                      aria-controls="ccm-details-functional">
+                      <span>Show</span>
+                    </button>
                   </div>
-                  <div class="form-check form-switch mb-0">
-                    <input
-                      id="ccm-advertising"
-                      name="advertising"
-                      type="checkbox"
-                      class="form-check-input"
-                      checked
-                      aria-label="Toggle Advertising Cookies"
-                    />
+                  <p class="text-muted fs-xs mb-0">
+                    Cookies that are used to enhance the functionality of the website.
+                  </p>
+                  <div id="ccm-details-functional" class="collapse mt-0.5">
+                    <div class="bg-light rounded p-0.5 border">
+                      <p class="fs-xs text-muted mb-0">
+                        <span>theme_pref — Remembers light/dark mode preference.</span>
+                      </p>
+                      <p class="fs-xs text-muted mb-0">
+                        <span>locale — Saves your selected language.</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Performance Cookies -->
-              <div class="list-group-item px-0 py-0.5">
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div class="flex-grow-1">
-                    <div class="d-flex flex-wrap align-items-baseline gap-0.5">
-                      <label for="ccm-performance" class="fw-semibold fs-sm mb-0">
-                        Performance Cookies
-                      </label>
-                      <span class="text-muted fs-xs">(6)</span>
-                      <button
-                        type="button"
-                        class="btn btn-link p-0 fs-xs text-decoration-underline"
-                        data-boodoo-toggle="collapse"
-                        data-boodoo-target="#ccm-details-performance"
-                        data-ccm-toggle="ccm-details-performance"
-                        aria-expanded="false"
-                        aria-controls="ccm-details-performance"
-                      >
-                        <span>Show</span>
-                      </button>
-                    </div>
-                    <p class="text-muted fs-xs mb-0">
-                      Cookies used to understand how the website is being used.
-                    </p>
-                    <div id="ccm-details-performance" class="collapse mt-0.5">
-                      <div class="bg-light rounded p-0.5 border">
-                        <p class="fs-xs text-muted mb-0">
-                          <span>perf_metrics — Collects anonymous page load timings.</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="form-check form-switch mb-0">
-                    <input
-                      id="ccm-performance"
-                      name="performance"
-                      type="checkbox"
-                      class="form-check-input"
-                      checked
-                      aria-label="Toggle Performance Cookies"
-                    />
-                  </div>
+                <div class="form-check form-switch mb-0">
+                  <input id="ccm-functional" name="functional" type="checkbox" class="form-check-input" checked
+                    aria-label="Toggle Functional Cookies" />
                 </div>
               </div>
+            </div>
 
-              <!-- Unclassified -->
-              <div class="list-group-item px-0 py-0.5">
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div class="flex-grow-1">
-                    <div class="d-flex flex-wrap align-items-baseline gap-0.5">
-                      <label for="ccm-unclassified" class="fw-semibold fs-sm mb-0">
-                        Unclassified
-                      </label>
-                      <span class="text-muted fs-xs">(12)</span>
-                      <button
-                        type="button"
-                        class="btn btn-link p-0 fs-xs text-decoration-underline"
-                        data-boodoo-toggle="collapse"
-                        data-boodoo-target="#ccm-details-unclassified"
-                        data-ccm-toggle="ccm-details-unclassified"
-                        aria-expanded="false"
-                        aria-controls="ccm-details-unclassified"
-                      >
-                        <span>Show</span>
-                      </button>
-                    </div>
-                    <p class="text-muted fs-xs mb-0">
-                      Cookies that have not yet been categorized.
-                    </p>
-                    <div id="ccm-details-unclassified" class="collapse mt-0.5">
-                      <div class="bg-light rounded p-0.5 border">
-                        <p class="fs-xs text-muted mb-0">
-                          <span>misc_state — Pending classification.</span>
-                        </p>
-                      </div>
-                    </div>
+            <!-- Advertising Cookies -->
+            <div class="list-group-item px-0 py-0.5">
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-baseline gap-0.5">
+                    <label for="ccm-advertising" class="fw-semibold fs-sm mb-0">
+                      Advertising Cookies
+                    </label>
+                    <span class="text-muted fs-xs">(5)</span>
+                    <button type="button" class="btn btn-link p-0 fs-xs text-decoration-underline"
+                      data-boodoo-toggle="collapse" data-boodoo-target="#ccm-details-advertising"
+                      data-ccm-toggle="ccm-details-advertising" aria-expanded="false"
+                      aria-controls="ccm-details-advertising">
+                      <span>Show</span>
+                    </button>
                   </div>
-                  <div class="form-check form-switch mb-0">
-                    <input
-                      id="ccm-unclassified"
-                      name="unclassified"
-                      type="checkbox"
-                      class="form-check-input"
-                      checked
-                      aria-label="Toggle Unclassified Cookies"
-                    />
+                  <p class="text-muted fs-xs mb-0">
+                    Cookies used to deliver advertising that is more relevant to your interests.
+                  </p>
+                  <div id="ccm-details-advertising" class="collapse mt-0.5">
+                    <div class="bg-light rounded p-0.5 border">
+                      <p class="fs-xs text-muted mb-0">
+                        <span>ad_personalization — Tailors promotional content.</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
+                <div class="form-check form-switch mb-0">
+                  <input id="ccm-advertising" name="advertising" type="checkbox" class="form-check-input" checked
+                    aria-label="Toggle Advertising Cookies" />
+                </div>
               </div>
-            </form>
-          </div>
+            </div>
 
-          <div class="modal-footer border-top d-flex flex-wrap gap-0.5">
-            <button
-              type="button"
-              class="btn btn-outline-secondary flex-grow-1"
-              data-ccm-action="save"
-            >
-              <span>Save Preferences</span>
-            </button>
-            <button type="button" class="btn btn-primary flex-grow-1" data-ccm-action="reject">
-              <span>Reject All Cookies</span>
-            </button>
-            <button type="button" class="btn btn-primary flex-grow-1" data-ccm-action="accept">
-              <span>Accept All Cookies</span>
-            </button>
-          </div>
+            <!-- Performance Cookies -->
+            <div class="list-group-item px-0 py-0.5">
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-baseline gap-0.5">
+                    <label for="ccm-performance" class="fw-semibold fs-sm mb-0">
+                      Performance Cookies
+                    </label>
+                    <span class="text-muted fs-xs">(6)</span>
+                    <button type="button" class="btn btn-link p-0 fs-xs text-decoration-underline"
+                      data-boodoo-toggle="collapse" data-boodoo-target="#ccm-details-performance"
+                      data-ccm-toggle="ccm-details-performance" aria-expanded="false"
+                      aria-controls="ccm-details-performance">
+                      <span>Show</span>
+                    </button>
+                  </div>
+                  <p class="text-muted fs-xs mb-0">
+                    Cookies used to understand how the website is being used.
+                  </p>
+                  <div id="ccm-details-performance" class="collapse mt-0.5">
+                    <div class="bg-light rounded p-0.5 border">
+                      <p class="fs-xs text-muted mb-0">
+                        <span>perf_metrics — Collects anonymous page load timings.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input id="ccm-performance" name="performance" type="checkbox" class="form-check-input" checked
+                    aria-label="Toggle Performance Cookies" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Unclassified -->
+            <div class="list-group-item px-0 py-0.5">
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-baseline gap-0.5">
+                    <label for="ccm-unclassified" class="fw-semibold fs-sm mb-0">
+                      Unclassified
+                    </label>
+                    <span class="text-muted fs-xs">(12)</span>
+                    <button type="button" class="btn btn-link p-0 fs-xs text-decoration-underline"
+                      data-boodoo-toggle="collapse" data-boodoo-target="#ccm-details-unclassified"
+                      data-ccm-toggle="ccm-details-unclassified" aria-expanded="false"
+                      aria-controls="ccm-details-unclassified">
+                      <span>Show</span>
+                    </button>
+                  </div>
+                  <p class="text-muted fs-xs mb-0">
+                    Cookies that have not yet been categorized.
+                  </p>
+                  <div id="ccm-details-unclassified" class="collapse mt-0.5">
+                    <div class="bg-light rounded p-0.5 border">
+                      <p class="fs-xs text-muted mb-0">
+                        <span>misc_state — Pending classification.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input id="ccm-unclassified" name="unclassified" type="checkbox" class="form-check-input" checked
+                    aria-label="Toggle Unclassified Cookies" />
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer border-top d-flex flex-wrap gap-0.5">
+          <button type="button" class="btn btn-outline-secondary flex-grow-1" data-ccm-action="save">
+            <span>Save Preferences</span>
+          </button>
+          <button type="button" class="btn btn-primary flex-grow-1" data-ccm-action="reject">
+            <span>Reject All Cookies</span>
+          </button>
+          <button type="button" class="btn btn-primary flex-grow-1" data-ccm-action="accept">
+            <span>Accept All Cookies</span>
+          </button>
         </div>
       </div>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/boodoo@1.4.7/dist/js/boodoo.min.js"></script>
-    <script type="module" src="../js/cookie-consent-manager.js"></script>
-  </body>
+  <script src="https://cdn.jsdelivr.net/npm/boodoo@1.4.7/dist/js/boodoo.min.js"></script>
+  <script type="module" src="../js/cookie-consent-manager.js"></script>
+</body>
+
 </html>

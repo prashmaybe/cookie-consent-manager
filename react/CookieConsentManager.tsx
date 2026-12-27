@@ -117,10 +117,12 @@ export function CookieConsentManager({
             </h2>
             <button
               type="button"
-              className="btn-close"
+              className="btn btn-sm text-body p-0.5"
               aria-label="Close cookie preferences"
               onClick={onClose}
-            />
+            >
+              <i className="hi-x fs-lg" aria-hidden="true" />
+            </button>
           </div>
 
           <div className="modal-body">
