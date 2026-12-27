@@ -1,7 +1,7 @@
 {
   "slug": "cookie-consent-manager",
   "name": "cookie-consent-manager",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "title": "Cookie Consent Manager",
   "description": "Accessible Cookie Preferences consent manager modal built purely with native Boodoo components and semantic tokens",
   "category": "privacy",
@@ -22,20 +22,25 @@
     "html",
     "js",
     "react",
+    "vue",
     "react-native"
   ],
   "stacks": [
     "html",
     "js",
     "react",
+    "vue",
     "react-native"
   ],
   "dependencies": {},
+  "preview": "preview/index.html",
   "files": [
     "html/cookie-consent-manager.html",
     "js/cookie-consent-manager.js",
     "react/CookieConsentManager.tsx",
-    "react-native/CookieConsentManager.tsx"
+    "vue/CookieConsentManager.vue",
+    "react-native/CookieConsentManager.tsx",
+    "preview/index.html"
   ],
   "variants": {
     "default": {
@@ -51,8 +56,14 @@
         "react/CookieConsentManager.tsx"
       ]
     },
+    "vue": {
+      "description": "Vue 3 SFC component using native Boodoo CSS classes",
+      "files": [
+        "vue/CookieConsentManager.vue"
+      ]
+    },
     "react-native": {
-      "description": "React Native component using core primitives and StyleSheet",
+      "description": "React Native component using core primitives, StyleSheet, and light/dark theme support",
       "files": [
         "react-native/CookieConsentManager.tsx"
       ]

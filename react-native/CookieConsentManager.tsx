@@ -67,23 +67,73 @@ const DEFAULT_CATEGORIES: CookieCategoryRN[] = [
 
 export function CookieConsentManager({
   visible,
+  theme = 'light',
   categories = DEFAULT_CATEGORIES,
   onSave,
   onClose,
 }: CookieConsentManagerRNProps) {
+  const isDark = theme === 'dark';
   const [preferences, setPreferences] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     categories.forEach((cat) => {
       initial[cat.id] = cat.required ? true : (cat.defaultEnabled ?? true);
-    });
+      cardDark: {
+    backgroundColor: '#1e293b',
+  },
+  textLight: {
+    color: '#f8fafc',
+  },
+  textMutedDark: {
+    color: '#94a3b8',
+  },
+  dividerDark: {
+    backgroundColor: '#334155',
+  },
+  buttonOutlineDark: {
+    backgroundColor: '#0f172a',
+    borderColor: '#334155',
+  },
+});
     return initial;
-  });
+    cardDark: {
+    backgroundColor: '#1e293b',
+  },
+  textLight: {
+    color: '#f8fafc',
+  },
+  textMutedDark: {
+    color: '#94a3b8',
+  },
+  dividerDark: {
+    backgroundColor: '#334155',
+  },
+  buttonOutlineDark: {
+    backgroundColor: '#0f172a',
+    borderColor: '#334155',
+  },
+});
 
   const handleSetAll = (enabled: boolean) => {
     const next: Record<string, boolean> = {};
     categories.forEach((cat) => {
       next[cat.id] = cat.required ? true : enabled;
-    });
+      cardDark: {
+    backgroundColor: '#1e293b',
+  },
+  textLight: {
+    color: '#f8fafc',
+  },
+  textMutedDark: {
+    color: '#94a3b8',
+  },
+  dividerDark: {
+    backgroundColor: '#334155',
+  },
+  buttonOutlineDark: {
+    backgroundColor: '#0f172a',
+    borderColor: '#334155',
+  },
+});
     setPreferences(next);
     onSave?.(next);
     onClose?.();
@@ -92,34 +142,42 @@ export function CookieConsentManager({
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.backdrop}>
-        <View style={styles.card}>
+        <View style={[styles.card, isDark && styles.cardDark]}>
           <ScrollView contentContainerStyle={styles.scrollContent}>
             <View style={styles.header}>
-              <Text style={styles.title}>Your Cookie Preferences</Text>
+              <Text style={[styles.title, isDark && styles.textLight]}>Your Cookie Preferences</Text>
               <Pressable onPress={onClose} accessibilityLabel="Close cookie preferences">
-                <Text style={styles.closeText}>✕</Text>
+                <Text style={[styles.closeText, isDark && styles.textMutedDark]}>✕</Text>
               </Pressable>
             </View>
 
-            <Text style={styles.description}>
+            <Text style={[styles.description, isDark && styles.textMutedDark]}>
               We use cookies to improve your experience. You may choose which types of cookies to
               allow and change your preferences at any time.
             </Text>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, isDark && styles.dividerDark]} />
 
             {categories.map((cat) => (
               <View key={cat.id} style={styles.row}>
                 <View style={styles.rowText}>
-                  <Text style={[styles.catLabel, cat.required && styles.catLabelDisabled]}>
+                  <Text
+                    style={[
+                      styles.catLabel,
+                      isDark && styles.textLight,
+                      cat.required && styles.catLabelDisabled,
+                    ]}
+                  >
                     {cat.label} ({cat.count})
                   </Text>
-                  <Text style={styles.catDesc}>{cat.description}</Text>
+                  <Text style={[styles.catDesc, isDark && styles.textMutedDark]}>
+                    {cat.description}
+                  </Text>
                 </View>
                 <Switch
                   value={Boolean(preferences[cat.id])}
                   disabled={cat.required}
-                  trackColor={{ false: '#cbd5e1', true: '#5d95a6' }}
+                  trackColor={{ false: isDark ? '#475569' : '#cbd5e1', true: '#5d95a6' }}
                   thumbColor="#ffffff"
                   onValueChange={(value) =>
                     setPreferences((prev) => ({ ...prev, [cat.id]: value }))
@@ -128,17 +186,19 @@ export function CookieConsentManager({
               </View>
             ))}
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, isDark && styles.dividerDark]} />
 
             <View style={styles.footer}>
               <Pressable
-                style={[styles.button, styles.buttonOutline]}
+                style={[styles.button, styles.buttonOutline, isDark && styles.buttonOutlineDark]}
                 onPress={() => {
                   onSave?.(preferences);
                   onClose?.();
                 }}
               >
-                <Text style={styles.buttonOutlineText}>Save Preferences</Text>
+                <Text style={[styles.buttonOutlineText, isDark && styles.textLight]}>
+                  Save Preferences
+                </Text>
               </Pressable>
               <Pressable
                 style={[styles.button, styles.buttonPrimary]}
@@ -256,5 +316,21 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#ffffff',
+  },
+  cardDark: {
+    backgroundColor: '#1e293b',
+  },
+  textLight: {
+    color: '#f8fafc',
+  },
+  textMutedDark: {
+    color: '#94a3b8',
+  },
+  dividerDark: {
+    backgroundColor: '#334155',
+  },
+  buttonOutlineDark: {
+    backgroundColor: '#0f172a',
+    borderColor: '#334155',
   },
 });
